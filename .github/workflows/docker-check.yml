@@ -1,0 +1,69 @@
+# Proves the one-command Docker start works on a clean Linux machine:
+# docker compose up, the app on port 3000, demo login and a voice command.
+name: Docker check
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the backend image
+        run: |
+          set -o pipefail
+          docker compose build --progress=plain backend 2>&1 | tee backend-build.log
+
+      - name: Build the frontend image
+        run: |
+          set -o pipefail
+          docker compose build --progress=plain frontend 2>&1 | tee frontend-build.log
+
+      - name: Start the app with one command (no .env, no API keys)
+        run: |
+          set -o pipefail
+          docker compose up -d 2>&1 | tee up.log
+
+      - name: Backend is up and the demo shop is ready
+        run: |
+          for i in $(seq 1 90); do curl -sf http://localhost:5000/health > /dev/null && break; sleep 5; done
+          curl -sf http://localhost:5000/health
+          for i in $(seq 1 60); do docker compose logs backend | grep -q "Demo shop ready" && break; sleep 2; done
+          docker compose logs backend | grep "Demo shop ready"
+
+      - name: Port 3000 shows the app, not a default server page
+        run: |
+          for i in $(seq 1 60); do curl -sf http://localhost:3000 > home.html && break; sleep 5; done
+          grep -q '<div id="root"></div>' home.html
+          curl -sf http://localhost:3000/dashboard/voice | grep -q '<div id="root"></div>'
+
+      - name: Demo login and a voice command work
+        run: |
+          TOKEN=$(curl -sf -X POST http://localhost:5000/api/auth/login \
+            -H 'Content-Type: application/json' \
+            -d '{"phone":"9000000001","password":"demo1234","expectedRole":"retailer"}' | jq -r .data.token)
+          test -n "$TOKEN" && test "$TOKEN" != "null"
+          curl -sf -X POST http://localhost:5000/api/voice-khata/parse \
+            -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+            -d '{"text":"Sharma ji do kilo cheeni ek Amul doodh udhaar mein","lang":"en"}' | tee reply.json
+          jq -e '.data.status == "confirm" and .data.draft.total == 123' reply.json
+
+      - name: Show logs if something failed
+        if: failure()
+        run: |
+          docker compose logs --no-color > run.log 2>&1 || true
+          # Also publish the last lines as annotations, readable without logging in
+          for f in backend-build.log frontend-build.log up.log run.log; do
+            [ -s "$f" ] || continue
+            msg=$(tail -n 45 "$f" | cut -c1-220 | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=$f::$msg"
+          done
+          cat run.log
+
+      - name: Stop
+        if: always()
+        run: docker compose down -v

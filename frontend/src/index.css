@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for Smart Kirana */
+@layer base {
+  body {
+    @apply bg-secondary-50 text-secondary-900 dark:bg-secondary-900 dark:text-secondary-50 antialiased min-h-screen selection:bg-primary-500 selection:text-white;
+    background-image: radial-gradient(circle at top right, rgba(0, 0, 0, 0.03), transparent 40%),
+                      radial-gradient(circle at bottom left, rgba(0, 0, 0, 0.03), transparent 40%);
+    background-attachment: fixed;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Prevent horizontal scroll on mobile */
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphism Card styling */
+  .card {
+    @apply bg-white/80 dark:bg-secondary-800/80 backdrop-blur-md rounded-2xl shadow-sm border border-secondary-200/50 dark:border-secondary-700/50 p-6 transition-all duration-300 hover:shadow-md hover:border-primary-500/30;
+  }
+  
+  /* Upgraded Primary Buttons */
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-500 text-white font-semibold py-2.5 px-5 rounded-xl shadow-sm shadow-primary-500/30 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-secondary-900;
+  }
+  
+  /* Upgraded Secondary Buttons */
+  .btn-secondary {
+    @apply bg-secondary-100 hover:bg-secondary-200 text-secondary-800 dark:bg-secondary-800 dark:hover:bg-secondary-700 dark:text-secondary-100 border border-secondary-200 dark:border-secondary-700 font-medium py-2.5 px-5 rounded-xl transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 focus:ring-2 focus:ring-secondary-400 focus:ring-offset-2 dark:focus:ring-offset-secondary-900;
+  }
+  
+  /* Premium Input Fields */
+  .input-field {
+    @apply w-full px-4 py-3 bg-white dark:bg-secondary-900 border border-secondary-300 dark:border-secondary-600 text-secondary-900 dark:text-secondary-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all duration-300 shadow-sm hover:border-primary-400;
+  }
+  
+  /* Mobile-responsive table wrapper upgraded */
+  .table-container {
+    @apply overflow-x-auto -mx-4 sm:mx-0 rounded-2xl border border-secondary-200 dark:border-secondary-700 bg-white/60 dark:bg-secondary-800/60 backdrop-blur-sm shadow-sm;
+  }
+  
+  /* Mobile-responsive table */
+  .responsive-table {
+    @apply min-w-full divide-y divide-secondary-200 dark:divide-secondary-700;
+  }
+  
+  /* Beautiful custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary-300 dark:bg-secondary-600 rounded-full hover:bg-secondary-400 dark:hover:bg-secondary-500 transition-colors;
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer utilities {
+  /* Text truncate variants */
+  .truncate-2-lines {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+  
+  /* Safe area insets for mobile devices with notches */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Responsive touch targets for mobile */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Animation utilities */
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .animate-scaleIn {
+    animation: scaleIn 0.2s ease-out;
+  }
+  
+  .animate-slideInLeft {
+    animation: slideInLeft 0.5s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}

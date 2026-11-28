@@ -1,0 +1,46 @@
+# Start everything with one command:   docker compose up --build
+# Then open http://localhost:3000 and click "Try the demo shop".
+# No API keys are needed. Optional keys can go in a .env file (see .env.example).
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      PORT: "5000"
+      NODE_ENV: development
+      TZ: Asia/Kolkata
+      MONGODB_URI: mongodb://mongo:27017/smartkirana
+      SEED_DEMO: "true"
+      CORS_ALLOW_LOCAL_DEMO: "true"
+      FRONTEND_URL: http://localhost:3000
+      JWT_SECRET: ${JWT_SECRET:-docker-demo-only-secret}
+      # Optional. Leave empty and the app still works (offline voice parser).
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  mongo-data:
