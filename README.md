@@ -92,7 +92,7 @@ To turn on the optional AI features, copy `.env.example` to `.env` and add `GEMI
 ## Also in the platform
 
 - **Retailers:** dashboard, inventory, sales, expenses, profit analytics, AI bill scanner, business health score, festival demand alerts, smart discounts.
-- **Customers:** find nearby shops, browse hot deals, order from a shop.
+- **Customers:** find nearby shops, browse hot deals, order from the nearby shop.
 - **Wholesalers:** list products and manage retailer orders from Requested to Delivered.
 
 ---
