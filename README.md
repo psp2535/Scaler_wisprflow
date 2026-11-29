@@ -120,7 +120,7 @@ cp backend/.env.example backend/.env
 npm run dev
 ```
 
-Frontend: http://localhost:3000 · Backend: http://localhost:5000. `backend/.env.example` lists every setting; with `SEED_DEMO=true` the demo shop is created on start.
+Frontend: http://localhost:3000 · Backend: http://localhost:5000. `backend/.env.example` lists every setting; with `SEED_DEMO=true` the demo shop is created on the start.
 
 ---
 
